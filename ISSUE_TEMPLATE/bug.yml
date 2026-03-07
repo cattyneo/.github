@@ -1,0 +1,61 @@
+name: Bug report
+description: バグの報告
+labels: ["bug", "triage"]
+body:
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 重大度(Severity)
+      options: [S0 Blocker, S1 Critical, S2 Major, S3 Minor, S4 Info]
+    validations: { required: true }
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 優先度(Priority)
+      options: [P0, P1, P2, P3]
+    validations: { required: true }
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: 実行環境
+      description: OS / ブラウザ / アプリバージョン / デバイスなど
+      placeholder: |
+        OS: macOS 15.0.1
+        ブラウザ: Safari 17.5
+        アプリ: v1.2.3
+        その他: VPN 経由
+    validations: { required: true }
+
+  - type: textarea
+    id: current
+    attributes:
+      label: 現状
+      description: 実際の結果・エラーを具体的に
+    validations: { required: true }
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待
+      description: 正しい結果
+    validations: { required: true }
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      placeholder: |
+        1) /admin を開く
+        2) ○○を入力
+        3) ××を押下 → 500
+    validations: { required: true }
+
+  - type: dropdown
+    id: size
+    attributes:
+      label: サイズ(Size)
+      description: 調査前は未選択でOK（needs-estimate 運用）
+      options: [size/XS, size/S, size/M, size/L]
+    validations: { required: false }

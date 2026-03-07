@@ -1,0 +1,57 @@
+name: Feature request
+description: 機能追加の提案
+labels: ["enhancement", "needs-spec"]
+body:
+  - type: textarea
+    id: summary
+    attributes: { label: 概要(1-3行), description: 何を実現したいか }
+    validations: { required: true }
+
+  - type: textarea
+    id: story
+    attributes:
+      label: ユーザーストーリー
+      description: As a / I want / So that
+    validations: { required: true }
+
+  - type: dropdown
+    id: priority
+    attributes: { label: 優先度(Priority), options: [P0, P1, P2, P3] }
+    validations: { required: true }
+
+  - type: dropdown
+    id: size
+    attributes: { label: サイズ(Size), options: [size/XS, size/S, size/M, size/L] }
+    validations: { required: true }
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: スコープ（In/Out）
+      placeholder: |
+        In: 管理画面一覧/CSV出力
+        Out: スマホアプリ対応
+    validations: { required: true }
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 受け入れ条件（DoD）
+      description: 観測可能な振る舞いで箇条書き
+    validations: { required: true }
+
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: 成果物
+      description: 出力物や成果物の形式（例: フロント実装 / OpenAPI / スライド 等）
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考資料
+      description: 関連するリンクや資料 (#123 / Notion 等)
+
+  - type: textarea
+    id: deps
+    attributes: { label: 依存/ブロッカー, description: #123 など }
