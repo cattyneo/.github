@@ -1,61 +1,152 @@
 name: Bug report
-description: バグの報告
+description: 再現可能な不具合を報告する
+title: "[Bug] "
 labels: ["bug", "triage"]
+type: bug
 body:
-  - type: dropdown
-    id: severity
+  - type: markdown
     attributes:
-      label: 重大度(Severity)
-      options: [S0 Blocker, S1 Critical, S2 Major, S3 Minor, S4 Info]
-    validations: { required: true }
-
-  - type: dropdown
-    id: priority
-    attributes:
-      label: 優先度(Priority)
-      options: [P0, P1, P2, P3]
-    validations: { required: true }
+      value: 再現可能な不具合のみ報告してください。
 
   - type: textarea
-    id: environment
+    id: summary
     attributes:
-      label: 実行環境
-      description: OS / ブラウザ / アプリバージョン / デバイスなど
-      placeholder: |
-        OS: macOS 15.0.1
-        ブラウザ: Safari 17.5
-        アプリ: v1.2.3
-        その他: VPN 経由
-    validations: { required: true }
-
-  - type: textarea
-    id: current
-    attributes:
-      label: 現状
-      description: 実際の結果・エラーを具体的に
-    validations: { required: true }
+      label: 概要
+      description: 何が起きたかを1〜3文で要約してください
+      placeholder: 例: 顧客一覧画面で検索語に日本語を含めると500エラーになる
+    validations:
+      required: true
 
   - type: textarea
     id: expected
     attributes:
-      label: 期待
-      description: 正しい結果
-    validations: { required: true }
+      label: 期待される動作
+      description: 本来どうなるべきだったか
+      placeholder: 例: 該当条件で絞り込み結果が表示される
+    validations:
+      required: true
 
   - type: textarea
-    id: steps
+    id: actual
+    attributes:
+      label: 実際の動作
+      description: 実際に起きたこと。エラー文や症状を具体的に
+      placeholder: 例: 500エラー。Sentryに "Malformed UTF-8 characters" が記録された
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
     attributes:
       label: 再現手順
+      description: 最小の再現手順を番号付きで書いてください
       placeholder: |
-        1) /admin を開く
-        2) ○○を入力
-        3) ××を押下 → 500
-    validations: { required: true }
+        1. /customers を開く
+        2. 検索欄に "山田" を入力
+        3. Enter を押す
+        4. 500エラーになる
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: 影響範囲
+      description: どの画面・API・ジョブ・環境・ユーザー種別に影響するか
+      placeholder: 例: Web管理画面のみ / 本番のみ / 管理者ロールのみ
+    validations:
+      required: true
 
   - type: dropdown
-    id: size
+    id: severity
     attributes:
-      label: サイズ(Size)
-      description: 調査前は未選択でOK（needs-estimate 運用）
-      options: [size/XS, size/S, size/M, size/L]
-    validations: { required: false }
+      label: 重要度
+      description: ユーザー影響ベースで選択してください
+      options:
+        - sev1 - サービス停止 / 緊急
+        - sev2 - 主要機能が使えない
+        - sev3 - 回避策あり
+        - sev4 - 軽微
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: 環境
+      description: 発生環境
+      placeholder: 例: production / staging / local
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 対象バージョン / commit / deploy
+      description: 分かる範囲で記入
+      placeholder: 例: web@1.24.3 / 8f2c1ab / deploy-2026-03-07-01
+    validations:
+      required: false
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 証拠
+      description: ログ、スクリーンショット、動画、Sentry、Datadog、SQL、レスポンスなど
+      placeholder: |
+        - Sentry URL:
+        - Log excerpt:
+        - Screenshot:
+        - API response:
+    validations:
+      required: true
+
+  - type: textarea
+    id: suspected-cause
+    attributes:
+      label: 原因仮説
+      description: 分かる場合のみ。推測なら推測と明記
+      placeholder: 例: 検索語のエンコード処理で文字列正規化が漏れている可能性
+    validations:
+      required: false
+
+  - type: textarea
+    id: ai-context
+    attributes:
+      label: AI利用メモ
+      description: AIを使って調査・再現・修正案を作った場合のみ記入
+      placeholder: |
+        - 使用AI/Agent:
+        - 何をAIにやらせたか:
+        - 人間が確認した点:
+        - 未確認の点:
+    validations:
+      required: false
+
+  - type: textarea
+    id: source-of-truth
+    attributes:
+      label: Source of Truth
+      description: 仕様書、Issue、ADR、公式ドキュメント、既存挙動など
+      placeholder: |
+        - Spec:
+        - Issue:
+        - ADR:
+        - Official docs:
+        - Existing behavior:
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 確認事項
+      options:
+        - label: 既存Issue/PRを検索し、重複がないことを確認した
+          required: true
+        - label: 機密情報・秘密鍵・個人情報を本文や添付に含めていない
+          required: true
+        - label: 再現手順と証拠を記載した
+          required: true
+        - label: AIを使った場合でも、本文の事実関係は人間が確認した
+          required: true
