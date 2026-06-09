@@ -12,7 +12,7 @@
 
 ## Source of Truth
 - Spec:
-- Issue:
+- Issue: Closes #ISSUE_NUMBER
 - Design / ADR:
 - Official docs:
 

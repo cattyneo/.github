@@ -1,0 +1,101 @@
+# ---------------------------------
+# Generic Web App / Monorepo-friendly
+# Next.js / Node / Laravel
+# ---------------------------------
+
+# dependencies
+node_modules/
+vendor/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches/
+!.yarn/plugins/
+!.yarn/releases/
+!.yarn/versions/
+
+# build outputs
+.next/
+out/
+build/
+dist/
+coverage/
+.turbo/
+.swc/
+.parcel-cache/
+.cache/
+.eslintcache
+.stylelintcache
+.sass-cache/
+*.tsbuildinfo
+
+# framework / deploy local metadata
+.vercel/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+logs/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Next.js
+next-env.d.ts
+
+# Laravel
+public/build/
+public/hot
+public/storage
+storage/*.key
+storage/pail
+.phpunit.result.cache
+.phpunit.cache/
+auth.json
+Homestead.json
+Homestead.yaml
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# common editor/project metadata
+.vscode/
+.idea/
+.zed/
+.fleet/
+
+# temp
+.tmp/
+tmp/
+temp/
+
+# worktrees
+.worktrees/
+worktrees/
+
+# caches
+cache/
+.cache
+
+# ---------------------------------
+# Optional local-only tool dirs
+# Uncomment only when this repo will
+# NEVER commit these directories.
+# ---------------------------------
+
+.claude-*/
+.codex-*/
+.serena/
+.letta/
+.collaborator/
+.playwright-mcp/
+.takt/
